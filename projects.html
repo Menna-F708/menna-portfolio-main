@@ -1,0 +1,113 @@
+ <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>All projects — Menna</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <style>
+      .work { padding-right: clamp(1.5rem, 6vw, 6rem); min-height: 100svh; }
+      .back {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        text-decoration: none; font-weight: 600;
+        background: var(--cream); color: var(--ink);
+        padding: 0.55rem 1.2rem; border-radius: 99px;
+        box-shadow: 4px 4px 0 var(--accent);
+        margin-bottom: 2.5rem; transition: transform 0.3s, background 0.3s;
+      }
+      .back:hover { background: var(--accent); transform: translateX(-3px); }
+    </style>
+  </head>
+  <body>
+    <svg style="display: none" aria-hidden="true">
+      <symbol id="ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></symbol>
+      <symbol id="code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" /></symbol>
+    </svg>
+    <div class="bgs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <section class="work">
+      <div class="wrap">
+        <a class="back" href="index.html">← Back home</a>
+        <p class="kick">The full list</p>
+        <h1 class="bigh">
+          All projects<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 12C30 2 50 18 80 10S130 2 160 11 220 17 250 8s34 2 46 3" />
+          </svg>
+        </h1>
+
+        <div class="pgrid all">
+          <article class="pc rv" style="--d: 0.08s">
+            <div class="win">
+              <div class="bar"><i></i><i></i><i></i><span>personal-tracker.app</span></div>
+              <div class="scr"><img src="./img/FinTrack-light-4800px.png" alt="" /></div>
+            </div>
+            <div class="pi">
+              <div class="ph"><span class="no">01</span></div>
+              <h3>Personal Tracker</h3>
+              <p>Add, delete, search and filter your entries, then watch them turn into live charts. Works in Arabic and English, mobile-first.</p>
+              <div class="chips"><i>React</i><i>RTK Query</i><i>MUI</i><i>JSON Server</i></div>
+              <div class="lk">
+                <a href="https://your-live-site.com" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ext" /></svg>Live site
+                </a>
+                <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#code" /></svg>Source code
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc rv" style="--d: 0.16s">
+            <div class="win">
+              <div class="bar"><i></i><i></i><i></i><span>appointment-app</span></div>
+              <div class="scr"><em>🗓️</em></div>
+            </div>
+            <div class="pi">
+              <div class="ph"><span class="no">02</span></div>
+              <h3>Appointment App</h3>
+              <p>A booking flow that remembers you, with a light and dark mode that just works.</p>
+              <div class="chips"><i>HTML</i><i>CSS</i><i>JavaScript</i><i>Local Storage</i></div>
+            </div>
+          </article>
+
+          <article class="pc rv" style="--d: 0.24s">
+            <div class="win">
+              <div class="bar"><i></i><i></i><i></i><span>mini-clothing-brand</span></div>
+              <div class="scr"><em>👕</em></div>
+            </div>
+            <div class="pi">
+              <div class="ph"><span class="no">03</span><b class="tagp">Freelance</b></div>
+              <h3>Mini Clothing Brand</h3>
+              <p>One T-shirt, one clear story. A landing page that looks good on phone, tablet and desktop.</p>
+              <div class="chips"><i>HTML</i><i>CSS</i><i>JavaScript</i></div>
+            </div>
+          </article>
+
+          <article class="pc rv" style="--d: 0.32s">
+            <div class="win">
+              <div class="bar"><i></i><i></i><i></i><span>model-portfolio</span></div>
+              <div class="scr"><em>📸</em></div>
+            </div>
+            <div class="pi">
+              <div class="ph"><span class="no">04</span><b class="tagp">Freelance</b></div>
+              <h3>Model Portfolio</h3>
+              <p>Photo-first layouts that carry a personal brand, designed and shipped in five days.</p>
+              <div class="chips"><i>HTML</i><i>CSS</i><i>JavaScript</i></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document.documentElement.classList.add("js");
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll(".rv").forEach(function (c) { io.observe(c); });
+    </script>
+  </body>
+</html>
